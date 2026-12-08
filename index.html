@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Schema Sandbox · Nofollow East Lab</title>
+<meta name="description" content="Analyze a page's structured data and build JSON-LD markup. Free, runs in your browser.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800..900&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--k:#000501;--t:#36817F;--tint:#84cfcc;--l:rgba(255,255,255,.16);--dim:rgba(255,255,255,.62);--warn:#e08a5c;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--k);color:#fff;font:400 16px/1.5 Inter,system-ui,sans-serif;padding:0 max(16px,4vw)}
+.w{max-width:1100px;margin:0 auto;padding:48px 0 40px}
+.m{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--t)}
+h1{font:900 clamp(32px,5.5vw,64px)/1 Archivo,Impact,sans-serif;font-stretch:125%;text-transform:uppercase;margin:12px 0}
+h2{font:900 clamp(18px,2.2vw,24px)/1.1 Archivo,Impact,sans-serif;font-stretch:125%;text-transform:uppercase;margin:0 0 10px}
+p.lead{color:var(--dim);font-size:18px;max-width:700px;margin:0 0 24px}
+label{display:block;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:12px 0 5px}
+input[type=text],textarea,select{width:100%;font:400 15px Inter,sans-serif;color:#fff;background:transparent;border:1px solid var(--l);padding:10px 12px;border-radius:0}
+select option{background:#000501}
+textarea{min-height:90px;resize:vertical}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+button{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:none;border:1px solid var(--l);padding:11px 15px;cursor:pointer}
+button:hover{border-color:var(--t)}button[aria-pressed=true]{background:var(--t);border-color:var(--t)}button.pr{background:#fff;color:var(--k);border-color:#fff}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media(max-width:860px){.g{grid-template-columns:1fr}}.g>*{min-width:0}
+.card{border:1px solid var(--l);padding:18px;background:#020807}
+.note{border:1px solid var(--warn);color:#f1c7ad;padding:10px 12px;font-size:14px;margin-top:12px}
+.note b{color:var(--warn)}
+pre{margin:0;font:500 12.5px/1.55 var(--mono);color:#cfe9e8;white-space:pre-wrap;word-break:break-word;max-height:420px;overflow:auto}
+.ck{display:grid;grid-template-columns:20px 1fr;gap:8px;padding:6px 0;font-size:14px}
+.ck i{font:700 13px var(--mono);font-style:normal}.y{color:var(--tint)}.n{color:var(--warn)}.o{color:var(--dim)}
+.row2{display:grid;grid-template-columns:1fr 1.4fr auto;gap:6px;margin-top:6px}
+@media(max-width:600px){.row2{grid-template-columns:1fr}}
+.tree{font:500 12.5px/1.7 var(--mono)}.tree .k{color:var(--tint)}.tree .v{color:#fff}.tree .d{padding-left:16px;border-left:1px solid var(--l);margin-left:4px}
+.sig{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--l);padding:3px 8px;color:var(--dim)}.chip.on{border-color:var(--tint);color:var(--tint);background:rgba(54,129,127,.2)}
+.dim{color:var(--dim);font-size:14px}a{color:var(--tint)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;align-items:center}
+footer{border-top:1px solid var(--l);margin-top:30px;padding-top:20px;font:500 12px var(--mono);color:var(--dim)}
+</style></head><body><div class="w">
+<div class="m">Nofollow East Lab · Tool</div>
+<h1>Schema sandbox</h1>
+<p class="lead">Structured data (JSON-LD) tells machines what a page is about. Paste a page to see what it already has and what it could add, or build markup from scratch.</p>
+<div class="tabs" role="group" aria-label="Mode"><button id="ta" aria-pressed="true">Analyze a page</button><button id="tb" aria-pressed="false">Build markup</button></div>
+
+<div id="A"><div class="g"><div>
+<label for="h" style="margin-top:0">Paste the page's HTML (View source, copy all)</label>
+<textarea id="h" style="min-height:240px" placeholder="<html>…"></textarea>
+<div class="bar"><button class="pr" id="an">Analyze</button><button id="ex1">Try a blog example</button><button id="ex2">Try a restaurant example</button></div>
+<div class="dim">Pages can't be fetched from here because browsers block it, so paste the source. Nothing leaves your browser.</div></div>
+<div class="card" id="ar"><div class="dim">Results appear here.</div></div></div></div>
+
+<div id="B" hidden><div class="g"><div>
+<label for="ty" style="margin-top:0">Markup type</label><select id="ty"><option>Article</option><option>FAQPage</option><option>Product</option><option>Organization</option><option>LocalBusiness</option></select>
+<div id="fs"></div></div>
+<div><div class="card"><h2>JSON-LD</h2><pre id="js"></pre><div class="bar"><button class="pr" id="cp">Copy</button><span class="dim" id="cs" role="status"></span></div></div>
+<div class="card" style="margin-top:12px"><h2>Checks</h2><div id="cks"></div></div>
+<div class="card" style="margin-top:12px"><h2>What a machine reads</h2><div class="tree" id="tr"></div></div>
+<div class="note" id="nt"></div></div></div></div>
+
+<p class="dim" style="margin-top:22px">Notes: this tool checks structure and common recommended fields. It cannot tell you whether any search engine or AI will use your markup, and it is not a replacement for Google's <a href="https://search.google.com/test/rich-results" target="_blank" rel="noopener">Rich Results Test</a>. Always make sure the markup matches what is visible on the page.</p>
+<footer>Part of the Nofollow East Lab · MIT license</footer></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const EX1=`<html><head><title>How to choose a CRM for a small team | Acme CRM</title><meta name="description" content="A plain guide to picking a CRM for a team under 20 people."><meta property="og:image" content="https://acme.example/img/crm-guide.png"></head><body><h1>How to choose a CRM for a small team</h1><p>By Jane Smith · Published <time datetime="2026-10-14">Oct 14, 2026</time></p><p>Start with price, setup time and who will use it every day.</p><h2>What does a CRM cost?</h2><p>Most small-team plans run between $15 and $50 per user per month.</p><h2>How long does setup take?</h2><p>A simple pipeline can be live in a day.</p><h2>Do we need a free plan?</h2><p>A free plan is fine to start, but check user limits.</p></body></html>`;
+const EX2=`<html><head><title>Mama Rosa's Trattoria | Italian restaurant in Springfield</title><meta name="description" content="Family-run Italian restaurant serving handmade pasta and wood-fired pizza."></head><body><h1>Mama Rosa's Trattoria</h1><p>Handmade pasta, wood-fired pizza and a small wine list. Reservations recommended on weekends.</p><h2>Menu</h2><ul><li>Margherita pizza $14</li><li>Tagliatelle al ragù $18</li><li>Tiramisu $8</li></ul><h2>Visit us</h2><p>128 Main Street, Springfield, IL 62704</p><p>Call (217) 555-0142</p><p>Hours: Tue-Sun 11:00am - 10:00pm. Closed Mondays.</p></body></html>`;
+let mode='A';const show=m=>{mode=m;$('#A').hidden=m!=='A';$('#B').hidden=m!=='B';$('#ta').setAttribute('aria-pressed',m==='A');$('#tb').setAttribute('aria-pressed',m==='B')};
+$('#ta').onclick=()=>show('A');$('#tb').onclick=()=>show('B');$('#ex1').onclick=()=>{$('#h').value=EX1;analyze()};$('#ex2').onclick=()=>{$('#h').value=EX2;analyze()};
+/* ---- Builder ---- */
+const F={Article:[['headline','Headline'],['description','Description'],['image','Image URL'],['author','Author name'],['datePublished','Date published (YYYY-MM-DD)'],['dateModified','Date modified (YYYY-MM-DD)'],['url','Page URL']],
+Product:[['name','Product name'],['description','Description'],['image','Image URL'],['brand','Brand'],['price','Price (number)'],['currency','Currency (e.g. USD)'],['ratingValue','Average rating (1-5)'],['reviewCount','Number of reviews'],['url','Page URL']],
+Organization:[['name','Name'],['url','Website URL'],['logo','Logo URL'],['description','Description'],['sameAs','Social profile URLs (comma separated)'],['email','Contact email']],
+LocalBusiness:[['businessType','Business type',['Restaurant','LocalBusiness','CafeOrCoffeeShop','BarOrPub','Bakery','Store']],['name','Business name'],['description','Description'],['image','Image URL'],['url','Website URL'],['telephone','Phone number'],['streetAddress','Street address'],['addressLocality','City'],['addressRegion','State or region'],['postalCode','Postal code'],['addressCountry','Country code (e.g. US)'],['openingHours','Opening hours, comma separated (e.g. Tu-Su 11:00-22:00, Mo closed is not valid, so leave closed days out)'],['priceRange','Price range (e.g. $$)'],['servesCuisine','Cuisine, comma separated (food businesses only)'],['menu','Menu URL (food businesses only)'],['sameAs','Social and listing URLs, comma separated']],
+FAQPage:[]};
+const V={Article:{},Product:{},Organization:{},LocalBusiness:{businessType:'LocalBusiness'},FAQPage:{},faq:[{q:'',a:''}]};
+function form(){const t=$('#ty').value,box=$('#fs');box.innerHTML=F[t].map(([k,l,o])=>`<label for="f-${k}">${l}</label>`+(o?`<select id="f-${k}" data-k="${k}">${o.map(x=>`<option${(V[t][k]||o[0])===x?' selected':''}>${x}</option>`).join('')}</select>`:`<input type="text" id="f-${k}" data-k="${k}" value="${esc(V[t][k]||'')}">`)).join('');
+if(t==='FAQPage'){box.innerHTML='<label>Questions and answers</label><div id="fq"></div><div class="bar"><button id="fa">+ Add question</button></div>';drawfq();$('#fa').onclick=()=>{V.faq.push({q:'',a:''});drawfq();gen()}}
+box.querySelectorAll('[data-k]').forEach(i=>i.oninput=()=>{V[t][i.dataset.k]=i.value;gen()});gen()}
+function drawfq(){$('#fq').innerHTML=V.faq.map((x,i)=>`<div class="row2"><input type="text" data-i="${i}" data-f="q" placeholder="Question" aria-label="Question ${i+1}" value="${esc(x.q)}"><input type="text" data-i="${i}" data-f="a" placeholder="Answer" aria-label="Answer ${i+1}" value="${esc(x.a)}"><button data-d="${i}" aria-label="Remove">×</button></div>`).join('');
+$('#fq').querySelectorAll('input').forEach(n=>n.oninput=()=>{V.faq[n.dataset.i][n.dataset.f]=n.value;gen()});$('#fq').querySelectorAll('button').forEach(b=>b.onclick=()=>{V.faq.splice(+b.dataset.d,1);if(!V.faq.length)V.faq.push({q:'',a:''});drawfq();gen()})}
+const c=v=>String(v||'').trim();
+function build(t){const v=V[t];let o={'@context':'https://schema.org','@type':t};const set=(k,x)=>{if(x!==''&&x!==undefined&&x!==null)o[k]=x};
+if(t==='Article'){set('headline',c(v.headline));set('description',c(v.description));set('image',c(v.image));if(c(v.author))o.author={'@type':'Person',name:c(v.author)};set('datePublished',c(v.datePublished));set('dateModified',c(v.dateModified));if(c(v.url))o.mainEntityOfPage={'@type':'WebPage','@id':c(v.url)}}
+if(t==='Product'){set('name',c(v.name));set('description',c(v.description));set('image',c(v.image));if(c(v.brand))o.brand={'@type':'Brand',name:c(v.brand)};if(c(v.price))o.offers={'@type':'Offer',price:c(v.price),priceCurrency:c(v.currency)||'USD',...(c(v.url)?{url:c(v.url)}:{})};if(c(v.ratingValue)&&c(v.reviewCount))o.aggregateRating={'@type':'AggregateRating',ratingValue:c(v.ratingValue),reviewCount:c(v.reviewCount)}}
+if(t==='Organization'){set('name',c(v.name));set('url',c(v.url));set('logo',c(v.logo));set('description',c(v.description));const s=c(v.sameAs).split(',').map(x=>x.trim()).filter(Boolean);if(s.length)o.sameAs=s;set('email',c(v.email))}
+if(t==='LocalBusiness'){const bt=c(v.businessType)||'LocalBusiness';o['@type']=bt;const food=['Restaurant','CafeOrCoffeeShop','BarOrPub','Bakery'].includes(bt);set('name',c(v.name));set('description',c(v.description));set('image',c(v.image));set('url',c(v.url));set('telephone',c(v.telephone));
+const ad={};[['streetAddress','streetAddress'],['addressLocality','addressLocality'],['addressRegion','addressRegion'],['postalCode','postalCode'],['addressCountry','addressCountry']].forEach(([a,b])=>{if(c(v[a]))ad[b]=c(v[a])});if(Object.keys(ad).length)o.address={'@type':'PostalAddress',...ad};
+const hrs=c(v.openingHours).split(',').map(x=>x.trim()).filter(Boolean);if(hrs.length)o.openingHours=hrs;set('priceRange',c(v.priceRange));
+if(food){const cu=c(v.servesCuisine).split(',').map(x=>x.trim()).filter(Boolean);if(cu.length)o.servesCuisine=cu.length===1?cu[0]:cu;set('menu',c(v.menu))}
+const sa=c(v.sameAs).split(',').map(x=>x.trim()).filter(Boolean);if(sa.length)o.sameAs=sa}
+if(t==='FAQPage'){o.mainEntity=V.faq.filter(x=>c(x.q)&&c(x.a)).map(x=>({'@type':'Question',name:c(x.q),acceptedAnswer:{'@type':'Answer',text:c(x.a)}}))}
+return o}
+const NOTE={Article:'Article markup has no special search display on its own, but it labels the headline, author and dates so machines read them correctly.',Product:'Product markup with a price or reviews can make a page eligible for product rich results in Google, but eligibility and display are not guaranteed.',Organization:'Organization markup helps machines connect your site to your brand name, logo and profiles. It has no visible rich result of its own.',LocalBusiness:'Local business markup lets machines read your name, address, phone number and opening hours directly. Keep every detail identical to your Google Business Profile and what is visible on the page. It does not replace a Business Profile.',FAQPage:'Google has removed FAQ rich results from Search (the end date reported is May 7, 2026), and before that showed them only for government and health sites. The markup does no harm, but it has no visible effect in Google Search. Whether other systems use it varies. Only add it if it matches questions and answers visible on the page.'};
+const REQ={Article:[['headline',1],['image',0],['author',0],['datePublished',0],['dateModified',0],['description',0]],Product:[['name',1],['image',0],['description',0],['offers',0],['aggregateRating',0],['brand',0]],Organization:[['name',1],['url',0],['logo',0],['sameAs',0],['description',0]],LocalBusiness:[['name',1],['address',0],['telephone',0],['openingHours',0],['image',0],['url',0],['priceRange',0]],FAQPage:[['mainEntity',1]]};
+function checks(o,t){const ex=[];REQ[t].forEach(([k,r])=>{const has=o[k]&&(!Array.isArray(o[k])||o[k].length);ex.push(`<div class="ck"><i class="${has?'y':r?'n':'o'}">${has?'✓':r?'✕':'○'}</i><span>${k}${r?' (needed)':' (recommended)'}${has?'':r?' is missing.':' is empty. Add it if you have it.'}</span></div>`)});return ex.join('')}
+function tree(o,top){return Object.entries(o).filter(([k])=>k!=='@context').map(([k,v])=>{const key=k==='@type'?'type':k.replace(/^@/,'');if(Array.isArray(v))return`<div><span class="k">${esc(key)}</span>: ${v.length} item${v.length===1?'':'s'}<div class="d">${v.map(x=>typeof x==='object'?tree(x):`<div>${esc(x)}</div>`).join('<div style="height:6px"></div>')}</div></div>`;if(v&&typeof v==='object')return`<div><span class="k">${esc(key)}</span><div class="d">${tree(v)}</div></div>`;return`<div><span class="k">${esc(key)}</span>: <span class="v">${esc(v)}</span></div>`}).join('')}
+function gen(){const t=$('#ty').value,o=build(t),SC='<scr'+'ipt type="application/ld+json">',EC='</scr'+'ipt>';$('#js').textContent=SC+'\n'+JSON.stringify(o,null,2)+'\n'+EC;$('#cks').innerHTML=checks(o,t);$('#tr').innerHTML=tree(o);$('#nt').innerHTML='<b>Worth knowing:</b> '+esc(NOTE[t])}
+$('#ty').onchange=form;
+$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText($('#js').textContent);$('#cs').textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents($('#js'));getSelection().removeAllRanges();getSelection().addRange(r);$('#cs').textContent='Press Ctrl/Cmd+C'}};
+/* ---- Analyzer ---- */
+function analyze(){const src=$('#h').value.trim();if(!src){$('#ar').innerHTML='<div class="dim">Paste some HTML first.</div>';return}
+const d=new DOMParser().parseFromString(src,'text/html');if(d.body)d.body.querySelectorAll('*').forEach(e=>e.append(' '));
+const blocks=[...d.querySelectorAll('script[type="application/ld+json"]')];const found=[];blocks.forEach(b=>{try{const j=JSON.parse(b.textContent);(Array.isArray(j)?j:j['@graph']||[j]).forEach(x=>found.push({t:[].concat(x['@type']||'Unknown').join(', '),ok:true}))}catch(e){found.push({t:'Invalid JSON',ok:false})}});
+const h1=(d.querySelector('h1')||{}).textContent,title=(d.querySelector('title')||{}).textContent,md=(d.querySelector('meta[name=description]')||{}).content,img=(d.querySelector('meta[property="og:image"]')||{}).content,tm=d.querySelector('time'),text=(d.body?d.body.textContent:'').replace(/\s+/g,' ');
+const qs=[...d.querySelectorAll('h2,h3,h4,summary')].filter(h=>/\?\s*$/.test(h.textContent.trim()));
+const by=(text.match(/\bBy\s+([A-Z][a-z]+(?:\s[A-Z][a-z]+)+)/)||[])[1];
+const phone=/\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b/.test(text)||!!d.querySelector('a[href^="tel:"]');
+const SFX='Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd|Drive|Dr|Lane|Ln|Way|Court|Ct|Highway|Hwy',addrM=text.match(new RegExp('(\\d{1,5}\\s+(?:[A-Z][A-Za-z.\'-]*\\s+){0,3}(?:'+SFX+')\\b\\.?)\\s*,?\\s*([A-Z][A-Za-z .\'-]{1,28}),\\s*([A-Z]{2})\\s+(\\d{5})'));
+const addr=!!addrM||/\b\d{1,5}\s+[A-Z][A-Za-z0-9 .'-]{2,30}\s(Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd|Drive|Dr|Lane|Ln|Way|Court|Ct)\b/.test(text);
+const hours=/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*\.?\s*(-|–|to|:)?\s*(Mon|Tue|Wed|Thu|Fri|Sat|Sun)?[a-z]*\.?\s*\d{1,2}(:\d{2})?\s*(am|pm)/i.test(text)||/\b(opening hours|hours of operation|open daily|closed (on )?(mon|tue|wed|thu|fri|sat|sun))/i.test(text);
+const food=(text.match(/\b(menu|reservations?|dine[- ]in|dining|brunch|dinner|lunch|cuisine|chef|appetizers?|entr[ée]es?|desserts?|cocktails?|takeout|wine list|pasta|pizza)\b/gi)||[]).length;
+const shop=/\b(add to (cart|bag|basket)|buy now|in stock|out of stock|sku|checkout|free shipping)\b/i.test(text)||/product/i.test((d.querySelector('meta[property="og:type"]')||{}).content||'');
+const price=/[$£€]\s?\d[\d,.]*/.test(text);
+const LOCAL=['LocalBusiness','Restaurant','CafeOrCoffeeShop','BarOrPub','Bakery','Store','FoodEstablishment','Dentist','Physician','HairSalon','AutoRepair','RealEstateAgent'];
+const has=n=>found.some(f=>f.t.split(', ').includes(n)),hasLocal=found.some(f=>f.t.split(', ').some(x=>LOCAL.includes(x)));
+const ls=[phone,addr,hours].filter(Boolean).length,sug=[];
+if(!hasLocal&&ls>=2||!hasLocal&&ls>=1&&food>=2){const isFood=food>=2;sug.push({k:'LocalBusiness',bt:isFood?'Restaurant':'LocalBusiness',l:isFood?'Restaurant (a LocalBusiness type)':'LocalBusiness',w:'Found '+[phone&&'a phone number',addr&&'a street address',hours&&'opening hours',isFood&&'food and dining words'].filter(Boolean).join(', ')+'.'})}
+if(!has('Article')&&!has('BlogPosting')&&!has('NewsArticle')&&h1&&(tm||by)&&!ls)sug.push({k:'Article',l:'Article',w:'Found a headline'+(by?', an author':'')+(tm?' and a date':'')+'.'});
+if(qs.length>=2&&!has('FAQPage'))sug.push({k:'FAQPage',l:'FAQPage',w:'Found '+qs.length+' question headings. Google no longer shows FAQ rich results, so this is optional.'});
+if(shop&&!has('Product')&&!(ls>=2))sug.push({k:'Product',l:'Product',w:'Found shopping language like "add to cart" or "in stock"'+(price?' and a price':'')+'.'});
+const prodNote=price&&!shop&&(ls>=1||food>=2)?'Prices on the page are not treated as a product signal. Menus and service price lists are not Product pages.':'';
+let h='<h2>Existing markup</h2>'+(found.length?found.map(f=>`<div class="ck"><i class="${f.ok?'y':'n'}">${f.ok?'✓':'✕'}</i><span>${esc(f.t)}${f.ok?'':' (could not be read, check the JSON for errors)'}</span></div>`).join(''):'<div class="dim">No JSON-LD found on this page.</div>');
+h+='<h2 style="margin-top:16px">What the page contains</h2><div class="sig">'+[['Headline',h1],['Meta description',md],['Image',img],['Date',tm],['Author name',by],[qs.length+' question headings',qs.length>=2],['Phone number',phone],['Street address',addr],['Opening hours',hours],['Food or dining words',food>=2],['Shopping language',shop]].map(([l,v])=>`<span class="chip ${v?'on':''}">${esc(l)}</span>`).join('')+'</div>';
+h+='<h2 style="margin-top:16px">Suggestions</h2>'+(sug.length?sug.map(x=>`<div class="ck"><i class="y">＋</i><span>Consider <b>${esc(x.l)}</b> markup. <span class="dim">${esc(x.w)}</span></span></div>`).join(''):'<div class="dim">Nothing obvious to add from what was pasted.</div>')+(prodNote?'<div class="dim" style="margin-top:8px">'+esc(prodNote)+'</div>':'');
+if(sug.length)h+='<div class="bar"><button class="pr" id="use">Start building from this page</button></div>';
+$('#ar').innerHTML=h;
+const u=$('#use');if(u)u.onclick=()=>{const t=sug[0].k;
+V.Article={headline:c(h1),description:c(md),image:c(img),author:c(by),datePublished:tm?(tm.getAttribute('datetime')||c(tm.textContent)):''};
+V.faq=qs.map(q=>{let n=q.tagName==='SUMMARY'?q.parentElement.querySelector('p'):q.nextElementSibling;return{q:c(q.textContent),a:c(n?n.textContent:'')}});if(!V.faq.length)V.faq=[{q:'',a:''}];
+V.Product={name:c(h1),description:c(md),image:c(img)};
+const ph=(text.match(/\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b/)||[''])[0];
+V.LocalBusiness={businessType:(sug[0].bt)||'LocalBusiness',name:c(h1)||c((title||'').split('|')[0]),description:c(md),image:c(img),telephone:ph,streetAddress:addrM?c(addrM[1]):'',addressLocality:addrM?c(addrM[2]):'',addressRegion:addrM?addrM[3]:'',postalCode:addrM?addrM[4]:'',addressCountry:addrM?'US':''};
+$('#ty').value=t;show('B');form()}}
+$('#an').onclick=analyze;form();
+</script></body></html>
